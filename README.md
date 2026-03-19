@@ -62,7 +62,7 @@
 ## 项目结构
 
 ```
-chain/
+AlphaLens/
 ├── main.py          # 主入口：运行 Crew、执行代码、生成报告
 ├── config.py        # 全局配置（Ollama URL、模型名、代理、路径）
 ├── agents.py        # 5 个 CrewAI Agent 定义
@@ -77,11 +77,11 @@ chain/
 ├── ppo_train.py     # PPO 强化学习训练
 ├── test_system.py   # 集成测试
 ├── requirements.txt # Python 依赖
-├── figures/         # 生成的图表 PNG（自动创建）
-├── reports/         # 生成的 Markdown 分析报告（自动创建）
-├── chroma_db/       # ChromaDB 持久化目录（自动创建）
+├── figures/         # 生成的图表 PNG（运行后自动创建，不纳入版本控制）
+├── reports/         # 生成的 Markdown 分析报告（运行后自动创建，不纳入版本控制）
+├── chroma_db/       # ChromaDB 向量库持久化目录（运行后自动创建，不纳入版本控制）
 └── data/
-    └── cache/       # 图表缓存目录（自动创建）
+    └── cache/       # 图表缓存目录（运行后自动创建，不纳入版本控制）
 ```
 
 ---
@@ -282,8 +282,10 @@ python ppo_train.py
 
 ---
 
-## 注意事项
+## 免责声明
 
-- 本系统生成的分析报告**仅供学习和研究**，不构成任何投资建议
-- 股票数据来源于 Yahoo Finance，存在延迟，不适用于实时交易决策
+- 本项目**仅供学习和技术研究**，不构成任何投资建议或推荐
+- 股票数据来源于 Yahoo Finance，存在延迟，**不适用于实时交易决策**
 - 模型生成的代码经过自动修复但仍可能出错，每次运行结果可能不同
+- 本系统会在本地**自动执行 AI 生成的 Python 代码**，请勿在生产环境或不受信任的网络环境中使用
+- 作者不对因使用本系统造成的任何直接或间接损失（包括但不限于投资损失）承担责任
